@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+:root {
+  --color-green: #00FF00;
+  --color-pink: #FF00FF;
+  --color-blue: #0000FF;
+  --color-yellow: #FFFF00;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Utilitaires */
+.bg-green { background-color: var(--color-green); }
+.bg-pink { background-color: var(--color-pink); }
+.bg-blue { background-color: var(--color-blue); }
+.bg-yellow { background-color: var(--color-yellow); }
+.bg-black { background-color: var(--color-black); color: var(--color-white); }
+.bg-white { background-color: var(--color-white); }
+
+.text-green { color: var(--color-green); }
+.text-pink { color: var(--color-pink); }
+.text-blue { color: var(--color-blue); }
+.text-yellow { color: var(--color-yellow); }
+.text-white { color: var(--color-white); }
+.text-black { color: var(--color-black); }
+
+/* Boutons */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.btn-blue {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+.btn-green {
+  background-color: var(--color-green);
+  color: var(--color-black);
+}
+
+.section-padding {
+  padding: 4rem 2rem;
+}

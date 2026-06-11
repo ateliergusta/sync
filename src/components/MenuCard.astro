@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  imageColor: string;
+  bgColor: string;
+  textColor?: string;
+  arrowColor?: string;
+  imageSrc?: string;
+}
+
+const { title, imageColor, bgColor, textColor = 'text-black', arrowColor = 'text-black', imageSrc } = Astro.props;
+---
+
+<div class={`menu-card ${bgColor}`}>
+  <div class="card-header">
+    <h3 class={`card-title ${textColor}`}>{title}</h3>
+    <div class={`card-arrow ${arrowColor}`}>↘</div>
+  </div>
+  <div class="card-image-placeholder" style={`background-color: ${imageColor}; ${imageSrc ? `background-image: url('${imageSrc}');` : ''}`}></div>
+</div>
+
+<style>
+  .menu-card {
+    padding: 2rem;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    height: 400px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  .menu-card:hover {
+    transform: scale(0.98);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-title {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    margin: 0;
+  }
+  .card-arrow {
+    font-size: 2rem;
+    font-weight: 900;
+  }
+  .card-image-placeholder {
+    flex-grow: 1;
+    border-radius: 10px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const cards = document.querySelectorAll('.menu-card');
+
+  cards.forEach((card, index) => {
+    gsap.to(card, {
+      scrollTrigger: {
+        trigger: card,
+        start: "top 85%",
+      },
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: "back.out(1.7)",
+      delay: index * 0.1
+    });
+  });
+</script>

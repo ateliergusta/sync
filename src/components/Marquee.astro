@@ -1,0 +1,59 @@
+---
+interface Props {
+  text: string;
+  bgColor?: string;
+  textColor?: string;
+  direction?: 'left' | 'right';
+}
+
+const { text, bgColor = 'bg-blue', textColor = 'text-white', direction = 'left' } = Astro.props;
+---
+
+<div class={`marquee-wrapper ${bgColor} ${textColor}`}>
+  <div class="marquee-track" data-direction={direction}>
+    <div class="marquee-content" set:html={text}></div>
+    <div class="marquee-content" set:html={text}></div>
+  </div>
+</div>
+
+<style>
+  .marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 1rem 0;
+    display: flex;
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .marquee-content {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding-right: 2rem;
+    display: flex;
+    gap: 2rem;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const tracks = document.querySelectorAll('.marquee-track');
+  tracks.forEach((track) => {
+    const direction = track.getAttribute('data-direction') === 'right' ? 1 : -1;
+    
+    gsap.to(track, {
+      xPercent: direction === -1 ? -50 : 50,
+      ease: "none",
+      duration: 15,
+      repeat: -1,
+    });
+    
+    if (direction === 1) {
+        gsap.set(track, { xPercent: -50 });
+    }
+  });
+</script>
