@@ -1,0 +1,52 @@
+---
+interface Props {
+  name: string;
+  price: string;
+  buttonColor?: string;
+}
+
+const { name, price, buttonColor = 'text-blue' } = Astro.props;
+---
+
+<div class="menu-item">
+  <div class="item-info">
+    <h4 class="item-name text-black">{name}</h4>
+    <p class="item-price text-black">{price}</p>
+  </div>
+  <button class={`add-btn ${buttonColor}`}>+</button>
+</div>
+
+<style>
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  
+  .item-name {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin-bottom: 0.2rem;
+  }
+  
+  .item-price {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  
+  .add-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 0 1rem;
+    transition: transform 0.2s;
+  }
+  
+  .add-btn:active {
+    transform: scale(0.9);
+  }
+</style>

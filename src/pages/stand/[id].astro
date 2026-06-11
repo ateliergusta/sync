@@ -1,0 +1,302 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MenuItem from '../../components/MenuItem.astro';
+import Marquee from '../../components/Marquee.astro';
+import MobileMenu from '../../components/MobileMenu.astro';
+
+export function getStaticPaths() {
+  return [
+    { 
+      params: { id: '1' },
+      props: {
+        title: 'STAND 1',
+        bgColor: 'bg-yellow',
+        textColor: 'text-black',
+        categoryTitle: 'BURGER CORNER',
+        categoryBg: 'bg-pink',
+        categoryText: 'text-white',
+        items: [
+          { name: 'CLASSIC CHEESEBURGER', price: '9.90 €' },
+          { name: 'DOUBLE SMASH BURGER', price: '11.90 €' },
+          { name: 'CHICKEN CRISPY BURGER', price: '10.90 €' },
+          { name: 'BBQ BACON BURGER', price: '12.90 €' },
+          { name: 'VEGGIE BURGER', price: '9.90 €' },
+          { name: 'FRITES', price: '3.50 €' },
+          { name: 'FRITES CHEDDAR-BACON', price: '4.90 €' },
+          { name: 'ONION RINGS (6 PCS)', price: '4.50 €' },
+          { name: 'NUGGETS (6 PCS)', price: '5.90 €' },
+          { name: 'MOZZARELLA STICKS (6 PCS)', price: '5.50 €' },
+        ],
+        sideCategory: 'BOISSON BOISSON BOISSON',
+        sideBg: 'bg-yellow',
+        sideText: 'text-pink',
+        sides: [
+          { name: 'SODA 33 CL', price: '2.50 €' },
+          { name: 'EAU', price: '1.50 €' }
+        ]
+      }
+    },
+    { 
+      params: { id: '2' },
+      props: {
+        title: 'STAND 2',
+        bgColor: 'bg-green',
+        textColor: 'text-black',
+        categoryTitle: 'PIZZA DISTRICT (SLICE)',
+        categoryBg: 'bg-blue',
+        categoryText: 'text-white',
+        items: [
+          { name: 'MARGHERITA', price: '9.90 €' },
+          { name: 'REINE', price: '11.90 €' },
+          { name: 'PEPPERONI', price: '12.90 €' },
+          { name: '4 FROMAGES', price: '13.90 €' },
+          { name: 'BBQ CHICKEN', price: '13.90 €' },
+          { name: 'PART DE PIZZA', price: '3.50 €' },
+          { name: 'NACHOS GRATINÉS', price: '5.90 €' },
+        ],
+        sideCategory: 'BOISSON BOISSON BOISSON',
+        sideBg: 'bg-green',
+        sideText: 'text-blue',
+        sides: [
+          { name: 'SODA 33 CL', price: '2.50 €' },
+          { name: 'EAU', price: '1.50 €' }
+        ]
+      }
+    },
+    { 
+      params: { id: '3' },
+      props: {
+        title: 'STAND 3',
+        bgColor: 'bg-pink',
+        textColor: 'text-white',
+        categoryTitle: 'TACOS & KEBAB',
+        categoryBg: 'bg-pink',
+        categoryText: 'text-yellow',
+        items: [
+          { name: 'TACOS POULET', price: '8.50 €' },
+          { name: 'TACOS VIANDE HACHÉE', price: '8.50 €' },
+          { name: 'TACOS CORDON BLEU', price: '9.00 €' },
+          { name: 'TACOS VÉGÉTARIEN', price: '8.50 €' },
+          { name: 'CHICKEN WRAP', price: '7.50 €' },
+          { name: 'KEBAB WRAP', price: '8.00 €' },
+          { name: 'VEGGIE WRAP', price: '7.50 €' },
+          { name: 'CHICKEN TENDERS', price: '6.90 €' },
+          { name: 'FRITES', price: '3.50 €' },
+        ],
+        sideCategory: 'BOISSON BOISSON BOISSON',
+        sideBg: 'bg-yellow',
+        sideText: 'text-pink',
+        sides: [
+          { name: 'SODA 33 CL', price: '2.50 €' },
+          { name: 'EAU', price: '1.50 €' }
+        ]
+      }
+    },
+    { 
+      params: { id: '4' },
+      props: {
+        title: 'STAND 4',
+        bgColor: 'bg-blue',
+        textColor: 'text-white',
+        categoryTitle: 'SNACK & SHARE (SUCRÉ)',
+        categoryBg: 'bg-blue',
+        categoryText: 'text-white',
+        items: [
+          { name: 'SANDWICH POULET', price: '6.50 €' },
+          { name: 'SANDWICH CRUDITÉS', price: '5.50 €' },
+          { name: 'HOT-DOG AMÉRICAIN', price: '6.00 €' },
+          { name: 'TASTY CROUSTY', price: '7.50 €' },
+          { name: 'PLANCHE DE 4 MINI BURGERS', price: '15.90 €' },
+          { name: 'ASSORTIMENT DE WINGS', price: '12.90 €' },
+          { name: 'MIX SNACKS À PARTAGER', price: '14.90 €' },
+          { name: 'DONUT', price: '2.50 €' },
+          { name: 'COOKIE GÉANT', price: '3.50 €' },
+          { name: 'BROWNIE', price: '3.50 €' },
+          { name: 'CHURROS', price: '4.50 €' },
+        ],
+        sideCategory: 'BOISSON BOISSON BOISSON',
+        sideBg: 'bg-green',
+        sideText: 'text-black',
+        sides: [
+          { name: 'SODA 33 CL', price: '2.50 €' },
+          { name: 'EAU', price: '1.50 €' }
+        ]
+      }
+    }
+  ];
+}
+
+const { title, bgColor, textColor, categoryTitle, categoryBg, categoryText, items, sideCategory, sideBg, sideText, sides } = Astro.props;
+---
+
+<Layout title={`SYNC - ${title}`}>
+  <MobileMenu />
+  
+  <header class="stand-header bg-white">
+    <div class="logo text-black">
+      <a href="/">SYNC</a>
+    </div>
+    <button class="burger-btn text-blue" onclick="window.toggleMobileMenu()">☰</button>
+  </header>
+  
+  <div class={`stand-banner ${bgColor} ${textColor}`}>
+    <h1>{title} ↘</h1>
+  </div>
+  
+  <div class="carousel-section bg-white">
+    <div class="carousel-images">
+      <div class="carousel-item" style="background-color: #ddd;"></div>
+      <div class="carousel-item" style="background-color: #ccc;"></div>
+      <div class="carousel-item" style="background-color: #bbb;"></div>
+    </div>
+    <div class="carousel-controls text-black">
+      <button class="carousel-btn">&larr;</button>
+      <span class="carousel-title font-bold">MENU ITEMS</span>
+      <button class="carousel-btn">&rarr;</button>
+    </div>
+  </div>
+  
+  <div class={`category-banner ${categoryBg} ${categoryText}`}>
+    <h2>{categoryTitle}</h2>
+  </div>
+  
+  <div class="menu-list bg-white">
+    {items.map((item) => (
+      <MenuItem name={item.name} price={item.price} buttonColor="text-pink" />
+    ))}
+  </div>
+  
+  <Marquee text={sideCategory} bgColor={sideBg} textColor={sideText} />
+  
+  <div class="menu-list bg-white pt-2">
+    {sides.map((item) => (
+      <MenuItem name={item.name} price={item.price} buttonColor="text-blue" />
+    ))}
+  </div>
+  
+  <footer class="bg-green footer-mobile">
+    <h2 class="footer-title text-black">READY, STEADY,<br><span class="text-blue">GO !</span></h2>
+    <div class="footer-info mt-4">
+      <p class="text-black font-bold">Lundi au Vendredi : 11h30 - 22h30</p>
+      <div class="socials mt-4">
+        <a href="#" class="text-blue font-bold">Instagram</a>
+        <a href="#" class="text-blue font-bold">TikTok</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .stand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 2px solid #000;
+  }
+  
+  .logo a {
+    font-size: 2rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .burger-btn {
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    cursor: pointer;
+    font-weight: 900;
+  }
+  
+  .stand-banner {
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 2px solid #000;
+  }
+  
+  .stand-banner h1 {
+    font-size: 4.5rem;
+    margin: 0;
+  }
+  
+  .carousel-section {
+    padding: 2rem;
+    border-bottom: 2px solid #000;
+  }
+  
+  .carousel-images {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+  
+  .carousel-item {
+    flex: 0 0 80%;
+    height: 250px;
+    border-radius: 10px;
+    scroll-snap-align: center;
+  }
+  
+  .carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+  }
+  
+  .carousel-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  .category-banner {
+    padding: 0.5rem 2rem;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  
+  .category-banner h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  
+  .menu-list {
+    padding: 0 2rem 2rem 2rem;
+  }
+  
+  .pt-2 {
+    padding-top: 2rem;
+  }
+  
+  .footer-mobile {
+    padding: 4rem 2rem;
+  }
+  
+  .footer-title {
+    font-size: 4rem;
+    line-height: 0.9;
+  }
+  
+  .font-bold {
+    font-weight: bold;
+  }
+  
+  .mt-4 {
+    margin-top: 1rem;
+  }
+  
+  .socials {
+    display: flex;
+    gap: 1rem;
+    font-size: 1.2rem;
+  }
+</style>

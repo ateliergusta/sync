@@ -3,22 +3,27 @@ import Layout from '../layouts/Layout.astro';
 import Loader from '../components/Loader.astro';
 import Marquee from '../components/Marquee.astro';
 import MenuCard from '../components/MenuCard.astro';
+import MobileMenu from '../components/MobileMenu.astro';
 ---
 
 <Layout title="SYNC">
   <Loader />
+  <MobileMenu />
 
   <header class="hero">
     <div class="nav-bar">
       <div class="logo">SYNC</div>
-      <nav>
+      <nav class="desktop-nav">
         <a href="#quoi">Quoi ?</a>
         <a href="#menu">Menu</a>
         <a href="#jeux">Jeux</a>
         <a href="#media">Médias</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="btn btn-blue">Voir le menu</button>
+      <div class="nav-actions">
+        <button class="btn btn-blue desktop-btn">Voir le menu</button>
+        <button class="burger-btn" onclick="window.toggleMobileMenu()">☰</button>
+      </div>
     </div>
     
     <div class="hero-image placeholder-image">
@@ -58,10 +63,10 @@ import MenuCard from '../components/MenuCard.astro';
       </div>
 
       <div class="menu-grid mt-8">
-        <MenuCard title="STAND 1" bgColor="bg-yellow" imageColor="#ddd" />
-        <MenuCard title="STAND 2" bgColor="bg-green" imageColor="#ccc" />
-        <MenuCard title="STAND 3" bgColor="bg-pink" textColor="text-black" imageColor="#bbb" />
-        <MenuCard title="STAND 4" bgColor="bg-blue" textColor="text-white" arrowColor="text-white" imageColor="#aaa" />
+        <a href="/stand/1"><MenuCard title="STAND 1" bgColor="bg-yellow" imageColor="#ddd" /></a>
+        <a href="/stand/2"><MenuCard title="STAND 2" bgColor="bg-green" imageColor="#ccc" /></a>
+        <a href="/stand/3"><MenuCard title="STAND 3" bgColor="bg-pink" textColor="text-black" imageColor="#bbb" /></a>
+        <a href="/stand/4"><MenuCard title="STAND 4" bgColor="bg-blue" textColor="text-white" arrowColor="text-white" imageColor="#aaa" /></a>
       </div>
     </div>
   </section>
@@ -170,12 +175,27 @@ import MenuCard from '../components/MenuCard.astro';
     font-weight: 900;
   }
   
-  nav {
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+  }
+  
+  .desktop-nav {
     display: flex;
     gap: 3rem;
   }
   
-  nav a {
+  .desktop-nav a {
     font-weight: 700;
     text-transform: uppercase;
     font-size: 1.1rem;
@@ -282,16 +302,19 @@ import MenuCard from '../components/MenuCard.astro';
       grid-template-columns: 1fr;
     }
     .nav-bar {
-      flex-direction: column;
-      gap: 1rem;
+      flex-direction: row;
       mix-blend-mode: normal;
       background: rgba(0,0,0,0.8);
-      position: relative;
+      position: fixed;
     }
-    nav {
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
+    .desktop-nav {
+      display: none;
+    }
+    .desktop-btn {
+      display: none;
+    }
+    .burger-btn {
+      display: block;
     }
     .section-title {
       font-size: 4rem;
